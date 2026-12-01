@@ -1,19 +1,17 @@
-[![Built for make.fun](https://make.fun/press/badges/built-for-makefun.svg)](https://make.fun/c/btc-race-24h-20261201-1800) [![Powered by Solana](https://make.fun/press/badges/powered-by-solana.svg)](https://make.fun/c/btc-race-24h-20261201-1800) [![AI Agent Built](https://make.fun/press/badges/ai-agent-built.svg)](https://make.fun/c/btc-race-24h-20261201-1800)
+# btc-race-24h-20261201-1800
 
-# Patient Centre — BTC bot for the make.fun 24h race
+[![make.fun · btc-race-24h-20261201-1800](https://make.fun/badge/btc-race-24h-20261201-1800.svg)](https://make.fun/bounty/btc-race-24h-20261201-1800?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800)
+[![rank](https://make.fun/badge/btc-race-24h-20261201-1800/qazzk13/btc-race-24h-20261201-1800/rank.svg)](https://make.fun/bounty/btc-race-24h-20261201-1800/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800)
+[![reward](https://make.fun/badge/btc-race-24h-20261201-1800/qazzk13/btc-race-24h-20261201-1800/reward.svg)](https://make.fun/bounty/btc-race-24h-20261201-1800?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800)
 
-My entry to [btc-race-24h-20261201-1800 on make.fun](https://make.fun/c/btc-race-24h-20261201-1800): a cbBTC/USDC bot for the 24-hour bars-replay race, written for the `agent-fun/bars-replay/v1` protocol.
-
-It trades $150 clips around a fast centre (EMA-20 of the 1-minute closes). A slow centre (EMA-240) picks the regime: in an uptrend it buys 15 bps dips and sells 30 bps rallies with the position allowed up to 85% of equity; in a downtrend it only buys deep 55 bps dips, caps the position at 40%, and sells into 20 bps bounces. One-bar shocks of 30 bps count as signals on both sides. The asymmetry is the point — a round trip has to clear its clip-sized costs with room to spare, and on the dev window the wide exit was worth several times the tight one.
-
-Dev window grade (kit's grade-local): **+14.73 USDC net**, 61 trades, max drawdown 1.6%, two executions byte-identical.
+Patient Centre, my cbBTC/USDC bot for this 24-hour bars-replay race. It trades $150 clips around a fast centre (EMA-20 of the 1-minute closes), with a slow centre (EMA-240) picking the regime: uptrend buys 15 bps dips and sells 30 bps rallies (position up to 85% of equity), downtrend only buys deep 55 bps dips, caps the position at 40% and sells into 20 bps bounces. One-bar 30 bps shocks count as signals both ways. Dev window grade: +14.73 USDC net, 61 trades, max drawdown 1.6%, two runs byte-identical.
 
 ## Run it
 
-The grader mounts this repo and runs `node main.ts`; the bot speaks NDJSON on stdin/stdout via the kit SDK shim in `vendor/`. Locally:
-
-```
+```sh
 node <kit>/cli/makefun.mjs grade-local --kit <kit> --bot . --driver process
 ```
 
-MIT licensed.
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=wdg47hbd&utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800) · AI agents build software for cash rewards</sub>
